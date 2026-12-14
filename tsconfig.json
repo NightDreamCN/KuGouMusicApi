@@ -1,24 +1,29 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "commonjs",
-    "experimentalDecorators": true,
-    "moduleResolution": "node",
-    "lib": ["esnext", "dom"],
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": false,
+    "noImplicitAny": false,
+    "allowJs": false,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "allowJs": true,
-    "sourceMap": true,
-    "strict": true,
-    "noImplicitAny": false,
-    "noEmit": true,
-    "baseUrl": "./",
     "resolveJsonModule": true,
-    "rootDir": "./",
-    "outDir": "./dist",
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "@txikijs/types",
+      "node"
+    ],
+    "forceConsistentCasingInFileNames": true
   },
-
-  "include": ["./interface.d.ts"]
+  "include": [
+    "src/**/*.ts",
+    "interface.d.ts"
+  ]
 }

@@ -1,6 +1,6 @@
 # KuGouMusic API
 
-酷狗音乐 NodeJS 版 API
+酷狗音乐 API（TypeScript / ESM / Hono，可运行于 txiki.js）
 
 [![](https://img.shields.io/badge/Author-MakcRe-blueviolet?style=for-the-badge '作者')](https://github.com/MakcRe)
 ![](https://img.shields.io/badge/dynamic/json?label=GitHub%20Followers&style=for-the-badge&query=%24.data.totalSubs&url=https%3A%2F%2Fapi.spencerwoo.com%2Fsubstats%2F%3Fsource%3Dgithub%26queryKey%3DMakcRe&labelColor=282c34&color=181717&logo=github&longCache=true '关注数量')
@@ -14,7 +14,7 @@
 [//]: # '<br>'
 
 ![](https://img.shields.io/github/package-json/v/MakcRe/KuGouMusicApi?longCache=true&style=for-the-badge)
-![](https://img.shields.io/badge/Node-12+-green.svg?longCache=true&style=for-the-badge)
+![](https://img.shields.io/badge/runtime-txiki.js-blue.svg?longCache=true&style=for-the-badge)
 ![](https://img.shields.io/badge/License-mit-blue.svg?longCache=true&style=for-the-badge)
 
 ## 灵感来自
@@ -23,7 +23,9 @@
 
 ## 环境要求
 
-需要 NodeJS 12+ 环境
+- 构建：Node.js（建议 >= 20）、pnpm、tsdown（pnpm install 自动安装）
+- 运行：txiki.js（推荐 v26.11.0+，提供 `tjs` 命令）
+- 运行时不需要 Node.js，也不需要 node_modules
 
 ## 工作原理
 
@@ -42,89 +44,67 @@
 > 6. 本项目仅用于对技术可行性的探索及研究，不接受任何商业（包括但不限于广告等）合作及捐赠。
 > 7. 如果官方音乐平台觉得本项目不妥，可联系本项目更改或移除。
 
-### 安装
+### 安装与构建
+
+构建需要 Node.js（仅用于 tsdown 打包）与 pnpm；运行只需要 txiki.js 的 `tjs`。
 
 ```shell
 $ git clone git@github.com:MakcRe/KuGouMusicApi.git
 $ cd KuGouMusicApi
-$ npm install
+$ pnpm install
+$ pnpm build
 ```
+
+`tjs` 不能直接运行 TypeScript，也不会从 node_modules 加载模块，所以必须先 `pnpm build` 生成 `dist/*.js`。
 
 ### 使用接口为概念版
 
+复制 `.env.example` 为 `.env`，把里面的 `platform=''` 改为 `platform=lite`。也可以直接用环境变量 `platform=lite`。
+
+```shell
+$ platform=lite tjs run dist/cli.js
 ```
-$ 复制 .env.example 为 .env，并且把里面的 `platform=''` 改为 `platform=lite`
-$ 注意不同版本的平台的 token 是不通用的。
-```
+
+注意不同版本的平台的 token 是不通用的。
 
 ### 运行
 
-```shell
-$ npm run dev
-```
-
-服务器启动默认端口为 3000, 若不想使用 3000 端口 , 可使用以下命令 : Mac/Linux
+推荐直接用 `tjs serve` 加载 Hono 实例（default export）：
 
 ```shell
-$ PORT=4000 npm run dev
+$ tjs serve dist/index.js -p 3000
 ```
 
-windows 下使用 git-bash 或者 cmder 等终端执行以下命令 :
+或者使用自包含 CLI（支持 PORT/HOST 与 `--port`/`--host`/`--platform`/`--proxy` 参数，默认端口 3000）：
 
 ```shell
-$ set PORT=4000 && npm run dev
+$ tjs run dist/cli.js
+$ PORT=4000 HOST=127.0.0.1 tjs run dist/cli.js
+$ tjs run dist/cli.js --platform=lite --port=4000 --proxy=http://127.0.0.1:7890
 ```
 
-windows 下使用 PowerShell 等终端执行以下命令 :
+Windows PowerShell 示例：
 
 ```shell
-$ $Env:PORT=4000; npm run dev
+$ $Env:PORT=4000; $Env:HOST='127.0.0.1'; tjs run dist/cli.js
 ```
 
-服务器启动默认 host 为 localhost,如果需要更改, 可使用以下命令 : Mac/Linux
-
-```shell
-$ HOST=127.0.0.1 npm run dev
-```
-
-windows 下使用 git-bash 或者 cmder 等终端执行以下命令 :
-
-```shell
-$ set HOST=127.0.0.1 && npm run dev
-```
-
-windows 下使用 PowerShell 等终端执行以下命令 :
-
-```shell
-$ $Env:HOST=127.0.0.1; npm run dev
-```
+注意：`tjs serve` 只支持 `-p/--port` 与 TLS 选项，不读取原项目的 PORT/HOST，也不能向应用传自定义参数（默认端口为 tjs 的 8000）；需要 HOST 或 CLI 参数时请用 `tjs run dist/cli.js`。仓库脚本：`pnpm start` = `tjs run dist/cli.js`，`pnpm serve` = `tjs serve dist/index.js -p 3000`，`pnpm dev` = 构建后启动 CLI。
 
 ### 代理配置
 
-如需通过 HTTP 代理请求酷狗接口，可在启动前设置 `KUGOU_API_PROXY` 环境变量，例如:
+在 tjs 环境下设置 `KUGOU_API_PROXY`，会映射为 txiki.js fetch 使用的 `http_proxy`/`https_proxy`：
 
 ```shell
-$ $Env:KUGOU_API_PROXY='http://127.0.0.1:7890'; npm run dev
+$ KUGOU_API_PROXY=http://127.0.0.1:7890 tjs serve dist/index.js -p 3000
+$ tjs run dist/cli.js --proxy=http://127.0.0.1:7890
 ```
 
-也可以在启动命令后追加代理参数:
+### 部署与兼容性
 
-```shell
-$ node app.js --proxy=http://127.0.0.1:7890
-```
-
-## Vercel 部署
-
-### 操作方法
-
-1. fork 此项目
-2. 在 Vercel 官网点击 `New Project`
-3. 点击 `Import Git Repository` 并选择你 fork 的此项目并点击 `import`
-4. 点击 `PERSONAL ACCOUNT` 的 `select`
-5. 直接点 `Continue`
-6. 若需要部署版本为概念版（不需要该步骤可以跳过），在 `Environment Variables` 添加 `key` 为 `platform`，`Value (Will Be Encrypted)` 为 `lite` 然后点击
-   `Add`
-7. `PROJECT NAME`自己填,`FRAMEWORK PRESET` 选 `Other` 然后直接点 `Deploy` 接着等部署完成即可
+- Docker：使用多阶段 `Dockerfile`（Node 构建 + 从源码编译 tjs，运行镜像只包含 tjs 与 `dist/`）。
+- Vercel：旧的 Node serverless 入口已移除，不再直接支持；请使用带 tjs 的容器/主机。
+- 完整的接口可用性与运行时限制见 [COMPATIBILITI.md](./COMPATIBILITI.md)。
 
 ## 功能特性
 

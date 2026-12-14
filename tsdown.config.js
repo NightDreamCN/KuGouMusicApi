@@ -1,16 +1,26 @@
 import { defineConfig } from 'tsdown';
 
-export default defineConfig({
+const common = {
+  outDir: './dist',
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
   dts: false,
-  entry: {
-    app: './index.js',
-    'util/*': './util/*',
-    'module/*': './module/*.js'
-  },
-  outDir: './bin/api_js/',
+  minify: false,
+  clean: false,
   fixedExtension: false,
-  format: 'cjs',
-  platform: 'node',
-  target: 'node14',
-  minify: true
-});
+  outExtensions: () => ({ js: '.js' }),
+  deps: {
+    alwaysBundle: [/.*/],
+    onlyBundle: false,
+  },
+  outputOptions: {
+    codeSplitting: false,
+  },
+};
+
+export default defineConfig([
+  { ...common, entry: { index: './src/index.ts' } },
+  { ...common, entry: { main: './src/main.ts' } },
+  { ...common, entry: { cli: './src/cli.ts' } },
+]);

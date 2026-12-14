@@ -1,0 +1,160 @@
+/**
+ * 工具模块统一导出入口。
+ * API 模块通过 `import { ... } from '../util'` 使用。
+ */
+import {
+  apiver,
+  appid as defaultAppid,
+  wx_appid,
+  wx_lite_appid,
+  wx_secret,
+  wx_lite_secret,
+  srcappid,
+  clientver as defaultClientver,
+  liteAppid,
+  liteClientver,
+  qq_appid,
+  qq_lite_appid,
+} from './config';
+
+import {
+  cryptoAesDecrypt,
+  cryptoAesEncrypt,
+  cryptoMd5,
+  cryptoRSAEncrypt,
+  cryptoSha1,
+  rsaEncrypt2,
+  cryptoH5RsaEncryptHex,
+  playlistAesEncrypt,
+  playlistAesDecrypt,
+  publicLiteRasKey,
+  publicRasKey,
+} from './crypto';
+
+import { createRequest, createCloudRequest } from './request';
+import { resolveProxy } from './runtime';
+import {
+  signKey,
+  signParams,
+  signParamsKey,
+  signCloudKey,
+  signatureAndroidParams,
+  signatureConceptAndroidParams,
+  signatureRegisterParams,
+  signatureWebParams,
+} from './helper';
+import discoveryCards from './discovery_cards';
+import {
+  randomString,
+  decodeLyrics,
+  parseCookieString,
+  cookieToJson,
+  randomNumber,
+  calculateMid,
+  isUUIDv4,
+  safeDecode,
+  getGuid,
+  generateWebGLHash,
+} from './util';
+import { env } from './env';
+
+const isLite = env.platform === 'lite';
+const useAppid = isLite ? liteAppid : defaultAppid;
+const useClientver = isLite ? liteClientver : defaultClientver;
+
+export {
+  apiver,
+  wx_appid,
+  wx_lite_appid,
+  wx_secret,
+  wx_lite_secret,
+  qq_appid,
+  qq_lite_appid,
+  srcappid,
+  isLite,
+  cryptoAesDecrypt,
+  cryptoAesEncrypt,
+  cryptoMd5,
+  cryptoRSAEncrypt,
+  cryptoSha1,
+  rsaEncrypt2,
+  cryptoH5RsaEncryptHex,
+  playlistAesEncrypt,
+  playlistAesDecrypt,
+  publicLiteRasKey,
+  publicRasKey,
+  createRequest,
+  createCloudRequest,
+  resolveProxy,
+  signKey,
+  signParams,
+  signParamsKey,
+  signCloudKey,
+  signatureAndroidParams,
+  signatureConceptAndroidParams,
+  signatureRegisterParams,
+  signatureWebParams,
+  randomString,
+  decodeLyrics,
+  parseCookieString,
+  cookieToJson,
+  randomNumber,
+  calculateMid,
+  isUUIDv4,
+  safeDecode,
+  getGuid,
+  generateWebGLHash,
+  discoveryCards,
+  env,
+};
+
+export const appid = useAppid;
+export const clientver = useClientver;
+
+export default {
+  apiver,
+  appid: useAppid,
+  wx_appid,
+  wx_lite_appid,
+  wx_secret,
+  wx_lite_secret,
+  qq_appid,
+  qq_lite_appid,
+  srcappid,
+  clientver: useClientver,
+  isLite,
+  cryptoAesDecrypt,
+  cryptoAesEncrypt,
+  cryptoMd5,
+  cryptoRSAEncrypt,
+  cryptoSha1,
+  rsaEncrypt2,
+  cryptoH5RsaEncryptHex,
+  playlistAesEncrypt,
+  playlistAesDecrypt,
+  publicLiteRasKey,
+  publicRasKey,
+  createRequest,
+  createCloudRequest,
+  resolveProxy,
+  signKey,
+  signParams,
+  signParamsKey,
+  signCloudKey,
+  signatureAndroidParams,
+  signatureConceptAndroidParams,
+  signatureRegisterParams,
+  signatureWebParams,
+  randomString,
+  decodeLyrics,
+  parseCookieString,
+  cookieToJson,
+  randomNumber,
+  calculateMid,
+  isUUIDv4,
+  safeDecode,
+  getGuid,
+  generateWebGLHash,
+  discoveryCards,
+  env,
+};
