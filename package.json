@@ -34,7 +34,16 @@
     "txikijs",
     "hono"
   ],
-  "author": "Lines",
+  "author": {
+    "name": "NightDreamCN",
+    "url": "https://github.com/NightDreamCN"
+  },
+  "contributors": [
+    { "name": "Lines", "url": "https://github.com/MakcRe" },
+    { "name": "原始项目贡献者", "url": "https://github.com/MakcRe/KuGouMusicApi/graphs/contributors?all=1" },
+    { "name": "LateDreamXD", "url": "https://github.com/LateDreamXD" },
+    { "name": "DreamRainXD", "url": "https://github.com/DreamRainXD" }
+  ],
   "license": "MIT",
   "devDependencies": {
     "@txikijs/types": "^26.11.0",

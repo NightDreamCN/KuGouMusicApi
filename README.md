@@ -2,24 +2,23 @@
 
 酷狗音乐 API（TypeScript / ESM / Hono，可运行于 txiki.js）
 
-[![](https://img.shields.io/badge/Author-MakcRe-blueviolet?style=for-the-badge '作者')](https://github.com/MakcRe)
-![](https://img.shields.io/badge/dynamic/json?label=GitHub%20Followers&style=for-the-badge&query=%24.data.totalSubs&url=https%3A%2F%2Fapi.spencerwoo.com%2Fsubstats%2F%3Fsource%3Dgithub%26queryKey%3DMakcRe&labelColor=282c34&color=181717&logo=github&longCache=true '关注数量')
-![](https://img.shields.io/github/stars/MakcRe/KuGouMusicApi.svg?style=for-the-badge&label=Star 'Star数量')
-![](https://img.shields.io/github/forks/MakcRe/KuGouMusicApi.svg?style=for-the-badge&label=Fork 'Fork数量')
-![](https://img.shields.io/github/issues/MakcRe/KuGouMusicApi.svg?style=for-the-badge&label=Issues 'Issues数量')
-![](https://img.shields.io/github/contributors/MakcRe/KuGouMusicApi?style=for-the-badge '贡献者')
-![](https://img.shields.io/github/repo-size/MakcRe/KuGouMusicApi?style=for-the-badge&label=files&color=cf8ef4&labelColor=373e4dl '文件大小')
-![](https://img.shields.io/github/languages/code-size/MakcRe/KuGouMusicApi?color=blueviolet&style=for-the-badge '代码大小')
+[![](https://img.shields.io/badge/Author-NightDreamCN-blueviolet?style=for-the-badge '作者')](https://github.com/NightDreamCN)
+![](https://img.shields.io/github/stars/NightDreamCN/KuGouMusicApi.svg?style=for-the-badge&label=Star 'Star数量')
+![](https://img.shields.io/github/forks/NightDreamCN/KuGouMusicApi.svg?style=for-the-badge&label=Fork 'Fork数量')
+![](https://img.shields.io/github/issues/NightDreamCN/KuGouMusicApi.svg?style=for-the-badge&label=Issues 'Issues数量')
+![](https://img.shields.io/github/contributors/NightDreamCN/KuGouMusicApi?style=for-the-badge '贡献者')
+![](https://img.shields.io/github/repo-size/NightDreamCN/KuGouMusicApi?style=for-the-badge&label=files&color=cf8ef4&labelColor=373e4dl '文件大小')
+![](https://img.shields.io/github/languages/code-size/NightDreamCN/KuGouMusicApi?color=blueviolet&style=for-the-badge '代码大小')
 
 [//]: # '<br>'
 
-![](https://img.shields.io/github/package-json/v/MakcRe/KuGouMusicApi?longCache=true&style=for-the-badge)
+![](https://img.shields.io/github/package-json/v/NightDreamCN/KuGouMusicApi?longCache=true&style=for-the-badge)
 ![](https://img.shields.io/badge/runtime-txiki.js-blue.svg?longCache=true&style=for-the-badge)
 ![](https://img.shields.io/badge/License-mit-blue.svg?longCache=true&style=for-the-badge)
 
 ## 灵感来自
 
-[Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi)
+[MakcRe/KuGouMusicApi](https://github.com/MakcRe/KuGouMusicApi)
 
 ## 环境要求
 
@@ -49,7 +48,7 @@
 构建需要 Node.js（仅用于 tsdown 打包）与 pnpm；运行只需要 txiki.js 的 `tjs`。
 
 ```shell
-$ git clone git@github.com:MakcRe/KuGouMusicApi.git
+$ git clone --depth=1 -b txiki git@github.com:NightDreamCN/KuGouMusicApi.git
 $ cd KuGouMusicApi
 $ pnpm install
 $ pnpm build
